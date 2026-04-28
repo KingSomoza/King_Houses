@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عقارات الملك | King Houses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #A07830;
+      --cream: #FAF7F2;
+      --white: #FFFFFF;
+      --dark: #1A1410;
+      --dark-mid: #2C2218;
+      --text: #3D3020;
+      --text-light: #7A6B58;
+      --border: rgba(201,168,76,0.25);
+      --shadow: 0 8px 40px rgba(26,20,16,0.10);
+      --shadow-hover: 0 16px 60px rgba(26,20,16,0.18);
+      --radius: 4px;
+      --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Naskh Arabic', 'Cormorant Garamond', serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ===== LOADER ===== */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-content { text-align: center; }
+    .loader-crown {
+      font-size: 3rem;
+      color: var(--gold);
+      animation: pulse 1.5s ease-in-out infinite;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .loader-text {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.1)} }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(250,247,242,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    header.scrolled {
+      background: rgba(250,247,242,0.98);
+      box-shadow: 0 4px 30px rgba(26,20,16,0.08);
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-ar {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+    .logo-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--gold);
+      margin: 0 1.2rem;
+      opacity: 0.6;
+    }
+    .logo-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 2px;
+    }
+    .logo-group {
+      display: flex;
+      align-items: center;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    nav a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      text-decoration: none;
+      position: relative;
+      transition: var(--transition);
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: var(--transition);
+    }
+    nav a:hover { color: var(--gold-dark); }
+    nav a:hover::after { width: 100%; }
+    .nav-contact-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white) !important;
+      background: var(--gold);
+      padding: 0.7rem 1.5rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .nav-contact-btn:hover {
+      background: var(--gold-dark);
+      transform: translateY(-1px);
+    }
+    .nav-contact-btn::after { display: none !important; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #1A1410 0%, #2C2218 40%, #3D3020 100%);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(201,168,76,0.06) 0%, transparent 40%),
+        radial-gradient(circle at 60% 80%, rgba(201,168,76,0.04) 0%, transparent 30%);
+    }
+    .hero-lines {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 80px,
+        rgba(201,168,76,0.03) 80px,
+        rgba(201,168,76,0.03) 81px
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-text { animation: fadeInUp 1s ease 0.3s both; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title-ar {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: clamp(2rem, 3.5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+    }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: rgba(250,247,242,0.6);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(250,247,242,0.4);
+      margin-top: 0.3rem;
+    }
+    .hero-image-area {
+      animation: fadeInRight 1s ease 0.5s both;
+      position: relative;
+    }
+    .hero-image-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+    }
+    .hero-image-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, rgba(201,168,76,0.1) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .hero-image-placeholder i {
+      font-size: 4rem;
+      color: rgba(201,168,76,0.3);
+    }
+    .hero-image-placeholder p {
+      font-family: 'Cormorant Garamond', serif;
+      color: rgba(201,168,76,0.4);
+      font-style: italic;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(201,168,76,0.5);
+      animation: bounce 2s ease-in-out infinite;
+      cursor: pointer;
+    }
+    .hero-scroll span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* ===== DECORATIVE LINE ===== */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--border); }
+    .divider-diamond {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ===== FILTERS SECTION ===== */
+    .filters-section {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 80px;
+      z-index: 900;
+      box-shadow: 0 4px 20px rgba(26,20,16,0.06);
+    }
+    .filters-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+    .filter-select {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+      min-width: 130px;
+    }
+    .filter-select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    .filter-input {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius);
+      outline: none;
+      transition: var(--transition);
+      width: 140px;
+      direction: ltr;
+    }
+    .filter-input::placeholder { color: var(--text-light); font-size: 0.75rem; }
+    .filter-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    .filter-search-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--gold);
+      border: none;
+      padding: 0.6rem 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .filter-search-btn:hover { background: var(--gold-dark); transform: translateY(-1px); }
+    .filter-reset-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      background: none;
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border-radius: var(--radius);
+    }
+    .filter-reset-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
+
+    /* ===== PROPERTIES SECTION ===== */
+    .properties-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .section-title-ar {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 600;
+      color: var(--text-light);
+    }
+    .results-count {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      margin-top: 0.5rem;
+    }
+    .results-count span { color: var(--gold); font-weight: 600; }
+
+    /* ===== PROPERTY GRID ===== */
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 2rem;
+    }
+
+    /* ===== PROPERTY CARD ===== */
+    .property-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      animation: fadeInUp 0.6s ease both;
+    }
+    .property-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(201,168,76,0.5);
+    }
+    .card-images {
+      position: relative;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .card-images img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .property-card:hover .card-images img { transform: scale(1.05); }
+    .card-images-nav {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.3rem;
+    }
+    .img-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .img-dot.active { background: var(--white); width: 16px; border-radius: 3px; }
+    .card-badge-type {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+    }
+    .badge-sale { background: var(--gold); color: var(--white); }
+    .badge-rent { background: var(--dark); color: var(--gold-light); }
+    .card-code {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 1px;
+      color: var(--white);
+      background: rgba(26,20,16,0.7);
+      backdrop-filter: blur(4px);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+    }
+    .card-expand {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      transition: var(--transition);
+      font-size: 0.8rem;
+    }
+    .card-expand:hover { background: var(--gold); color: var(--white); }
+
+    .card-body { padding: 1.5rem; }
+    .card-location {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 0.75rem;
+    }
+    .card-location i { color: var(--gold); font-size: 0.75rem; }
+    .card-title {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+    .card-specs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .spec-box {
+      flex: 1;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.5rem;
+      text-align: center;
+      border-radius: var(--radius);
+    }
+    .spec-icon { font-size: 0.8rem; color: var(--gold); margin-bottom: 0.2rem; display: block; }
+    .spec-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dark);
+      display: block;
+      line-height: 1;
+    }
+    .spec-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      display: block;
+      margin-top: 0.2rem;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+    }
+    .card-price span {
+      font-size: 0.7rem;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-light);
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+    .card-contact-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--dark);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border-radius: var(--radius);
+    }
+    .card-contact-btn:hover { background: var(--gold); transform: translateY(-1px); }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center;
+      padding: 6rem 2rem;
+      grid-column: 1 / -1;
+    }
+    .empty-state i { font-size: 3rem; color: var(--border); margin-bottom: 1rem; display: block; }
+    .empty-state p {
+      font-family: 'Noto Naskh Arabic', serif;
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: var(--white);
+      padding: 4rem 2rem 2rem;
+      margin-top: 4rem;
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      margin-bottom: 2rem;
+    }
+    .footer-brand .logo-ar { color: var(--white); font-size: 1.3rem; }
+    .footer-brand .logo-en { color: var(--gold-light); font-size: 1.2rem; }
+    .footer-brand .logo-divider { background: rgba(201,168,76,0.4); margin: 0 0.8rem; }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: rgba(250,247,242,0.4);
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+      line-height: 1.6;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(201,168,76,0.6);
+      text-decoration: none;
+      transition: var(--transition);
+      font-size: 0.85rem;
+      border-radius: var(--radius);
+    }
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.1);
+    }
+    .footer-col-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-stats { display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-stat-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .footer-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .footer-stat-label {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 0.8rem;
+      color: rgba(250,247,242,0.4);
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 0.85rem;
+      color: rgba(250,247,242,0.5);
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .footer-links a:hover { color: var(--gold-light); padding-right: 4px; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copy {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      color: rgba(250,247,242,0.25);
+    }
+    .footer-copy span { color: var(--gold); }
+
+    /* ===== MODAL - CONTACT ===== */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(26,20,16,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+      transform: translateY(20px) scale(0.97);
+      transition: var(--transition);
+    }
+    .modal-overlay.active .modal-box { transform: translateY(0) scale(1); }
+    .modal-header {
+      background: var(--dark);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-title {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .modal-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      font-style: italic;
+    }
+    .modal-close {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      border-radius: 2px;
+      font-size: 1rem;
+      transition: var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { background: rgba(201,168,76,0.2); color: var(--gold); }
+    .modal-body { padding: 2rem; }
+    .modal-greeting {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+      text-align: center;
+      font-style: italic;
+    }
+    .form-row { display: flex; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { flex: 1; }
+    .form-group label {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .form-group label span { color: var(--gold); }
+    .form-group input {
+      width: 100%;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius);
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-group input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    .phone-group { display: flex; gap: 0.5rem; }
+    .phone-country {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.5rem;
+      border-radius: var(--radius);
+      outline: none;
+      cursor: pointer;
+      width: 110px;
+      transition: var(--transition);
+      direction: ltr;
+    }
+    .phone-country:focus { border-color: var(--gold); }
+    .phone-number {
+      flex: 1;
+      direction: ltr;
+    }
+    .modal-submit-btn {
+      width: 100%;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--gold);
+      border: none;
+      padding: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border-radius: var(--radius);
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .modal-submit-btn:hover { background: var(--gold-dark); transform: translateY(-1px); }
+    .modal-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ===== MODAL - THANK YOU ===== */
+    .modal-thanks { text-align: center; padding: 2.5rem 2rem; display: none; }
+    .modal-thanks.active { display: block; }
+    .modal-body.hidden { display: none; }
+    .thanks-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 1rem; }
+    .thanks-title {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .thanks-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+    .qr-box {
+      display: inline-block;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+    .qr-box img { width: 160px; height: 160px; display: block; }
+    .thanks-whatsapp {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: var(--text-light);
+    }
+    .thanks-whatsapp strong { color: var(--gold-dark); }
+
+    /* ===== MODAL - PROPERTY DETAILS ===== */
+    .property-modal {
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .prop-modal-images {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .prop-modal-images img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .prop-modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 1rem;
+      pointer-events: none;
+    }
+    .prop-img-btn {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      pointer-events: all;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--dark);
+      font-size: 0.9rem;
+      transition: var(--transition);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .prop-img-btn:hover { background: var(--gold); color: var(--white); }
+    .prop-modal-body { padding: 2rem; }
+    .prop-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+    .prop-modal-title {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .prop-modal-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      white-space: nowrap;
+    }
+    .prop-modal-desc {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+    .prop-modal-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .prop-spec-item {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .prop-spec-icon { font-size: 1rem; color: var(--gold); }
+    .prop-spec-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      display: block;
+    }
+    .prop-spec-val {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark);
+      display: block;
+    }
+    .prop-map {
+      height: 220px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .prop-map i { font-size: 1.5rem; color: var(--gold); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-image-area { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .filters-inner { gap: 0.75rem; }
+    }
+    @media (max-width: 600px) {
+      .header-inner { padding: 0 1rem; }
+      nav { display: none; }
+      .properties-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .form-row { flex-direction: column; }
+    }
+
+    /* ===== LOADING SPINNER ===== */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== NO RESULTS ===== */
+    .no-results {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 4rem;
+      color: var(--text-light);
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-content">
+    <span class="loader-crown">👑</span>
+    <div class="loader-text">King Houses</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <div class="header-inner">
+    <div class="logo-group">
+      <span class="logo-ar">عقارات الملك</span>
+      <div class="logo-divider"></div>
+      <span class="logo-en">King Houses</span>
+    </div>
+    <nav>
+      <a href="#properties">العقارات</a>
+      <a href="#footer">من نحن</a>
+      <a href="#footer">تواصل</a>
+      <button class="nav-contact-btn" onclick="openContactModal()">تواصل معنا</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <i class="fas fa-crown"></i>
+        <span>LUXURY REAL ESTATE · سوريا</span>
+      </div>
+      <div class="hero-title">Find Your Dream</div>
+      <div class="hero-title-ar">اعثر على منزل أحلامك</div>
+      <p class="hero-subtitle">نحن الوسيط الموثوق بين أصحاب العقارات والباحثين عن أفضل العروض في سوريا.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" id="heroAvailable">0</span>
+          <span class="stat-label">عقار متاح</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="heroSold">0</span>
+          <span class="stat-label">عقار مباع</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="heroVisitors">0</span>
+          <span class="stat-label">زائر</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-area">
+      <div class="hero-image-card">
+        <div class="hero-image-placeholder">
+          <i class="fas fa-building"></i>
+          <p>أفضل العقارات في سوريا</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('properties').scrollIntoView()">
+    <span>SCROLL</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-section" id="properties">
+  <div class="filters-inner">
+    <span class="filter-label">فلترة:</span>
+    <select class="filter-select" id="filterType">
+      <option value="">نوع العقار | All</option>
+      <option value="sale">للبيع | For Sale</option>
+      <option value="rent">للإيجار | For Rent</option>
+    </select>
+    <select class="filter-select" id="filterFloor">
+      <option value="">الطابق | Floor</option>
+      <option value="0">أرضي | Ground</option>
+      <option value="1">الأول | 1st</option>
+      <option value="2">الثاني | 2nd</option>
+      <option value="3">الثالث | 3rd</option>
+      <option value="4">الرابع | 4th</option>
+      <option value="5">الخامس+ | 5th+</option>
+    </select>
+    <select class="filter-select" id="filterRooms">
+      <option value="">الغرف | Rooms</option>
+      <option value="1">1 غرفة</option>
+      <option value="2">2 غرفة</option>
+      <option value="3">3 غرف</option>
+      <option value="4">4 غرف</option>
+      <option value="5">5+ غرف</option>
+    </select>
+    <select class="filter-select" id="filterPrice">
+      <option value="">السعر | Price</option>
+      <option value="0-50">0 - 50,000 $</option>
+      <option value="50-100">50,000 - 100,000 $</option>
+      <option value="100-200">100,000 - 200,000 $</option>
+      <option value="200-500">200,000 - 500,000 $</option>
+      <option value="500+">500,000$ +</option>
+    </select>
+    <input class="filter-input" id="filterCode" type="text" placeholder="كود العقار | Code" />
+    <button class="filter-search-btn" onclick="filterProperties()">
+      <i class="fas fa-search"></i>
+      <span>بحث</span>
+    </button>
+    <button class="filter-reset-btn" onclick="resetFilters()">إعادة</button>
+  </div>
+</div>
+
+<!-- PROPERTIES -->
+<section class="properties-section">
+  <div class="section-header">
+    <span class="section-tag">AVAILABLE PROPERTIES</span>
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+    <h2 class="section-title">Our Listings</h2>
+    <h3 class="section-title-ar">العقارات المتاحة</h3>
+    <p class="results-count">عرض <span id="resultsCount">0</span> عقار</p>
+  </div>
+  <div class="properties-grid" id="propertiesGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-group">
+          <span class="logo-ar">عقارات الملك</span>
+          <div class="logo-divider"></div>
+          <span class="logo-en">King Houses</span>
+        </div>
+        <p class="footer-tagline">وسيطك الموثوق للعقارات في سوريا.<br/>Your trusted real estate broker in Syria.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-telegram"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">الإحصائيات</div>
+        <div class="footer-stats">
+          <div class="footer-stat-item">
+            <span class="footer-stat-num" id="footerAvailable">0</span>
+            <span class="footer-stat-label">عقار متاح</span>
+          </div>
+          <div class="footer-stat-item">
+            <span class="footer-stat-num" id="footerSold">0</span>
+            <span class="footer-stat-label">عقار مباع</span>
+          </div>
+          <div class="footer-stat-item">
+            <span class="footer-stat-num" id="footerVisitors">0</span>
+            <span class="footer-stat-label">زائر</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">روابط سريعة</div>
+        <div class="footer-links">
+          <a onclick="document.getElementById('properties').scrollIntoView()">العقارات للبيع</a>
+          <a onclick="document.getElementById('properties').scrollIntoView()">العقارات للإيجار</a>
+          <a onclick="openContactModal()">تواصل معنا</a>
+          <a href="admin.html">لوحة التحكم</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">تواصل</div>
+        <div class="footer-links">
+          <a href="https://wa.me/963932168293" target="_blank">واتساب</a>
+          <a>+963 932 168 293</a>
+          <a>سوريا</a>
+        </div>
+        <button class="filter-search-btn" style="margin-top:1rem;" onclick="openContactModal()">
+          <i class="fab fa-whatsapp"></i>
+          <span>تواصل الآن</span>
+        </button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 <span>King Houses · عقارات الملك</span> — جميع الحقوق محفوظة</div>
+      <div class="footer-copy">Syria · سوريا</div>
+    </div>
+  </div>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">تواصل معنا</div>
+        <div class="modal-title-en">Get in Touch</div>
+      </div>
+      <button class="modal-close" onclick="closeContactModal()">✕</button>
+    </div>
+    <div class="modal-body" id="contactForm">
+      <p class="modal-greeting">أهلاً وسهلاً! يسعدنا مساعدتك.<br/>يرجى تسجيل بياناتك وسنتواصل معك في أقرب وقت.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>الاسم الأول <span>*</span></label>
+          <input type="text" id="firstName" placeholder="مثال: أحمد" />
+        </div>
+        <div class="form-group">
+          <label>الاسم الثاني <span>*</span></label>
+          <input type="text" id="lastName" placeholder="مثال: الملك" />
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label>رقم الهاتف <span>*</span></label>
+        <div class="phone-group">
+          <select class="phone-country" id="phoneCountry">
+            <option value="+963">🇸🇾 +963</option>
+            <option value="+966">🇸🇦 +966</option>
+            <option value="+971">🇦🇪 +971</option>
+            <option value="+962">🇯🇴 +962</option>
+            <option value="+961">🇱🇧 +961</option>
+            <option value="+90">🇹🇷 +90</option>
+            <option value="+49">🇩🇪 +49</option>
+            <option value="+46">🇸🇪 +46</option>
+            <option value="+31">🇳🇱 +31</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+33">🇫🇷 +33</option>
+            <option value="+39">🇮🇹 +39</option>
+            <option value="+20">🇪🇬 +20</option>
+            <option value="+212">🇲🇦 +212</option>
+            <option value="+216">🇹🇳 +216</option>
+            <option value="+213">🇩🇿 +213</option>
+            <option value="+964">🇮🇶 +964</option>
+            <option value="+965">🇰🇼 +965</option>
+            <option value="+974">🇶🇦 +974</option>
+          </select>
+          <input type="tel" id="phoneNumber" placeholder="9XXXXXXXX" class="filter-input phone-number" />
+        </div>
+      </div>
+      <button class="modal-submit-btn" onclick="submitContact()" id="submitBtn">
+        <span>تأكيد وإرسال</span>
+        <i class="fas fa-arrow-left"></i>
+      </button>
+    </div>
+    <div class="modal-thanks" id="contactThanks">
+      <div class="thanks-icon">👑</div>
+      <div class="thanks-title">شكراً لتواصلك معنا!</div>
+      <div class="thanks-subtitle">Thank you for reaching out · KingSomoza</div>
+      <div class="qr-box">
+        <img src="qr-whatsapp.jpg" alt="WhatsApp QR" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block'" />
+        <div id="qrFallback" style="display:none;width:160px;height:160px;background:#f0ebe3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <i class="fab fa-whatsapp" style="font-size:2.5rem;color:#25D366;"></i>
+          <span style="font-size:0.7rem;color:#7A6B58;">امسح لفتح واتساب</span>
+        </div>
+      </div>
+      <div class="thanks-whatsapp">
+        تواصل مباشرة على واتساب<br/>
+        <strong>+963 932 168 293</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROPERTY DETAIL MODAL -->
+<div class="modal-overlay" id="propertyModal">
+  <div class="modal-box property-modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="propModalTitle">تفاصيل العقار</div>
+        <div class="modal-title-en" id="propModalCode">—</div>
+      </div>
+      <button class="modal-close" onclick="closePropertyModal()">✕</button>
+    </div>
+    <div class="prop-modal-images">
+      <img id="propModalImg" src="" alt="" style="background:#f0ebe3;" />
+      <div class="prop-modal-nav">
+        <button class="prop-img-btn" onclick="prevPropImg()"><i class="fas fa-chevron-right"></i></button>
+        <button class="prop-img-btn" onclick="nextPropImg()"><i class="fas fa-chevron-left"></i></button>
+      </div>
+    </div>
+    <div class="prop-modal-body">
+      <div class="prop-modal-header">
+        <div class="prop-modal-title" id="propModalName">—</div>
+        <div class="prop-modal-price" id="propModalPrice">—</div>
+      </div>
+      <p class="prop-modal-desc" id="propModalDesc">—</p>
+      <div class="prop-modal-specs" id="propModalSpecs"></div>
+      <div class="prop-map" id="propModalMap">
+        <i class="fas fa-map-marker-alt"></i>
+        <span id="propModalMapText">الموقع غير محدد</span>
+      </div>
+      <button class="modal-submit-btn" onclick="closePropertyModal();openContactModal()">
+        <i class="fab fa-whatsapp"></i>
+        <span>تواصل معنا لهذا العقار</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA - سيتم جلبه من Google Sheets لاحقاً
+// ============================================================
+let allProperties = [
+  {
+    id: "KH-001",
+    title: "شقة فاخرة في المزة",
+    type: "sale",
+    price: 85000,
+    currency: "$",
+    floor: 3,
+    rooms: 3,
+    area: 145,
+    location: "دمشق - المزة",
+    lat: 33.5138,
+    lng: 36.2765,
+    description: "شقة فاخرة بتشطيب عالي الجودة في منطقة المزة الراقية. تتميز بإطلالة رائعة على المدينة ومساحات واسعة ومضيئة. تحتوي على صالون كبير ومطبخ حديث وغرف نوم مريحة مع حمامات بتشطيب ممتاز.",
+    images: [],
+    sold: false,
+    specs: {
+      area: "145 م²",
+      rooms: "3 غرف",
+      bathrooms: "2 حمام",
+      floor: "الطابق 3",
+      year: "2020",
+      parking: "نعم"
+    }
+  },
+  {
+    id: "KH-002",
+    title: "منزل مستقل في جرمانا",
+    type: "sale",
+    price: 220000,
+    currency: "$",
+    floor: 0,
+    rooms: 5,
+    area: 320,
+    location: "ريف دمشق - جرمانا",
+    lat: 33.4942,
+    lng: 36.3486,
+    description: "منزل مستقل فاخر مع حديقة خاصة في منطقة جرمانا الهادئة. مساحة واسعة تضم خمس غرف نوم، صالونين، مطبخ كبير، وحديقة خلفية مزروعة.",
+    images: [],
+    sold: false,
+    specs: {
+      area: "320 م²",
+      rooms: "5 غرف",
+      bathrooms: "3 حمام",
+      floor: "أرضي",
+      year: "2018",
+      parking: "كراج خاص"
+    }
+  },
+  {
+    id: "KH-003",
+    title: "شقة للإيجار في أبو رمانة",
+    type: "rent",
+    price: 500,
+    currency: "$/شهر",
+    floor: 2,
+    rooms: 2,
+    area: 95,
+    location: "دمشق - أبو رمانة",
+    lat: 33.5117,
+    lng: 36.2889,
+    description: "شقة أنيقة مفروشة بالكامل في منطقة أبو رمانة الراقية. قريبة من جميع الخدمات والمرافق. مناسبة للأزواج والعائلات الصغيرة.",
+    images: [],
+    sold: false,
+    specs: {
+      area: "95 م²",
+      rooms: "2 غرف",
+      bathrooms: "1 حمام",
+      floor: "الطابق 2",
+      year: "2019",
+      parking: "لا"
+    }
+  }
+];
+
+let filteredProperties = [...allProperties];
+let currentPropImages = [];
+let currentPropImgIdx = 0;
+
+// ============================================================
+// STATS
+// ============================================================
+const VISITORS_KEY = 'kh_visitors';
+function initStats() {
+  let v = parseInt(localStorage.getItem(VISITORS_KEY) || '0') + 1;
+  localStorage.setItem(VISITORS_KEY, v);
+  const available = allProperties.filter(p => !p.sold).length;
+  const sold = allProperties.filter(p => p.sold).length;
+  animateCount('heroAvailable', available);
+  animateCount('heroSold', sold);
+  animateCount('heroVisitors', v);
+  animateCount('footerAvailable', available);
+  animateCount('footerSold', sold);
+  animateCount('footerVisitors', v);
+}
+function animateCount(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let cur = 0;
+  const step = Math.ceil(target / 40);
+  const timer = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = cur.toLocaleString();
+    if (cur >= target) clearInterval(timer);
+  }, 30);
+}
+
+// ============================================================
+// RENDER CARDS
+// ============================================================
+function renderProperties(list) {
+  const grid = document.getElementById('propertiesGrid');
+  document.getElementById('resultsCount').textContent = list.length;
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="no-results"><i class="fas fa-search" style="font-size:2rem;color:var(--border);display:block;margin-bottom:1rem;"></i>لا توجد نتائج مطابقة للبحث</div>`;
+    return;
+  }
+  grid.innerHTML = list.map((p, i) => `
+    <div class="property-card" style="animation-delay:${i * 0.08}s" onclick="openPropertyModal('${p.id}')">
+      <div class="card-images">
+        ${p.images && p.images.length > 0
+          ? `<img src="${p.images[0]}" alt="${p.title}" />`
+          : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;background:linear-gradient(135deg,#f0ebe3,#e8dfc8);">
+               <i class="fas fa-building" style="font-size:3rem;color:rgba(201,168,76,0.3);"></i>
+               <span style="font-family:'Montserrat',sans-serif;font-size:0.65rem;letter-spacing:1px;color:rgba(201,168,76,0.4);">NO IMAGE</span>
+             </div>`
+        }
+        <div class="card-badge-type ${p.type === 'sale' ? 'badge-sale' : 'badge-rent'}">
+          ${p.type === 'sale' ? 'للبيع' : 'للإيجار'}
+        </div>
+        <div class="card-code">${p.id}</div>
+        <button class="card-expand" onclick="event.stopPropagation();openPropertyModal('${p.id}')">
+          <i class="fas fa-expand-alt"></i>
+        </button>
+        ${p.images && p.images.length > 1
+          ? `<div class="card-images-nav">${p.images.slice(0,5).map((_,idx) => `<div class="img-dot ${idx===0?'active':''}"></div>`).join('')}</div>`
+          : ''
+        }
+      </div>
+      <div class="card-body">
+        <div class="card-location"><i class="fas fa-map-marker-alt"></i>${p.location}</div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-specs">
+          <div class="spec-box">
+            <i class="fas fa-ruler-combined spec-icon"></i>
+            <span class="spec-value">${p.area}</span>
+            <span class="spec-label">م²</span>
+          </div>
+          <div class="spec-box">
+            <i class="fas fa-door-open spec-icon"></i>
+            <span class="spec-value">${p.rooms}</span>
+            <span class="spec-label">غرف</span>
+          </div>
+          <div class="spec-box">
+            <i class="fas fa-layer-group spec-icon"></i>
+            <span class="spec-value">${p.floor === 0 ? 'أرضي' : p.floor}</span>
+            <span class="spec-label">طابق</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">
+            ${p.price.toLocaleString()}
+            <span>${p.currency}</span>
+          </div>
+          <button class="card-contact-btn" onclick="event.stopPropagation();openContactModal()">
+            <i class="fab fa-whatsapp"></i> تواصل
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// FILTERS
+// ============================================================
+function filterProperties() {
+  const type = document.getElementById('filterType').value;
+  const floor = document.getElementById('filterFloor').value;
+  const rooms = document.getElementById('filterRooms').value;
+  const priceRange = document.getElementById('filterPrice').value;
+  const code = document.getElementById('filterCode').value.trim().toUpperCase();
+
+  filteredProperties = allProperties.filter(p => {
+    if (p.sold) return false;
+    if (type && p.type !== type) return false;
+    if (floor !== '' && p.floor !== parseInt(floor)) return false;
+    if (rooms && p.rooms < parseInt(rooms)) return false;
+    if (code && !p.id.includes(code)) return false;
+    if (priceRange) {
+      if (priceRange === '500+' && p.price < 500000) return false;
+      if (priceRange !== '500+') {
+        const [min, max] = priceRange.split('-').map(Number);
+        if (p.price < min * 1000 || p.price > max * 1000) return false;
+      }
+    }
+    return true;
+  });
+  renderProperties(filteredProperties);
+}
+
+function resetFilters() {
+  document.getElementById('filterType').value = '';
+  document.getElementById('filterFloor').value = '';
+  document.getElementById('filterRooms').value = '';
+  document.getElementById('filterPrice').value = '';
+  document.getElementById('filterCode').value = '';
+  filteredProperties = allProperties.filter(p => !p.sold);
+  renderProperties(filteredProperties);
+}
+
+// ============================================================
+// PROPERTY MODAL
+// ============================================================
+function openPropertyModal(id) {
+  const p = allProperties.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('propModalTitle').textContent = 'تفاصيل العقار';
+  document.getElementById('propModalCode').textContent = p.id;
+  document.getElementById('propModalName').textContent = p.title;
+  document.getElementById('propModalPrice').textContent = p.price.toLocaleString() + ' ' + p.currency;
+  document.getElementById('propModalDesc').textContent = p.description;
+  document.getElementById('propModalMapText').textContent = p.location;
+
+  // Images
+  currentPropImages = p.images && p.images.length > 0 ? p.images : [];
+  currentPropImgIdx = 0;
+  updatePropModalImg();
+
+  // Specs
+  const specsEl = document.getElementById('propModalSpecs');
+  const specIcons = { area:'fas fa-ruler-combined', rooms:'fas fa-door-open', bathrooms:'fas fa-bath', floor:'fas fa-layer-group', year:'fas fa-calendar', parking:'fas fa-car' };
+  const specNames = { area:'المساحة', rooms:'الغرف', bathrooms:'الحمامات', floor:'الطابق', year:'سنة البناء', parking:'موقف' };
+  specsEl.innerHTML = Object.entries(p.specs || {}).map(([k, v]) => `
+    <div class="prop-spec-item">
+      <i class="${specIcons[k] || 'fas fa-info'} prop-spec-icon"></i>
+      <div>
+        <span class="prop-spec-name">${specNames[k] || k}</span>
+        <span class="prop-spec-val">${v}</span>
+      </div>
+    </div>
+  `).join('');
+
+  // Map iframe if coords available
+  const mapEl = document.getElementById('propModalMap');
+  if (p.lat && p.lng) {
+    mapEl.innerHTML = `<iframe
+      src="https://maps.google.com/maps?q=${p.lat},${p.lng}&z=15&output=embed"
+      width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"></iframe>`;
+  } else {
+    mapEl.innerHTML = `<i class="fas fa-map-marker-alt"></i><span>${p.location}</span>`;
+  }
+
+  document.getElementById('propertyModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function updatePropModalImg() {
+  const img = document.getElementById('propModalImg');
+  if (currentPropImages.length > 0) {
+    img.src = currentPropImages[currentPropImgIdx];
+    img.style.display = 'block';
+  } else {
+    img.style.display = 'none';
+    img.parentElement.style.background = 'linear-gradient(135deg,#f0ebe3,#e8dfc8)';
+  }
+}
+function nextPropImg() {
+  if (!currentPropImages.length) return;
+  currentPropImgIdx = (currentPropImgIdx + 1) % currentPropImages.length;
+  updatePropModalImg();
+}
+function prevPropImg() {
+  if (!currentPropImages.length) return;
+  currentPropImgIdx = (currentPropImgIdx - 1 + currentPropImages.length) % currentPropImages.length;
+  updatePropModalImg();
+}
+function closePropertyModal() {
+  document.getElementById('propertyModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ============================================================
+// CONTACT MODAL
+// ============================================================
+function openContactModal() {
+  document.getElementById('contactModal').classList.add('active');
+  document.getElementById('contactForm').classList.remove('hidden');
+  document.getElementById('contactThanks').classList.remove('active');
+  document.getElementById('contactThanks').style.display = 'none';
+  document.getElementById('contactForm').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closeContactModal() {
+  document.getElementById('contactModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+async function submitContact() {
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const country = document.getElementById('phoneCountry').value;
+  const phone = document.getElementById('phoneNumber').value.trim();
+
+  if (!firstName || !lastName || !phone) {
+    alert('يرجى تعبئة جميع الحقول المطلوبة');
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner"></div><span>جارٍ الإرسال...</span>';
+
+  // إرسال إلى Google Sheets
+  try {
+    const SHEET_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL'; // سيتم وضعه لاحقاً
+    if (SHEET_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL') {
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName, lastName,
+          phone: country + phone,
+          date: new Date().toLocaleString('ar-SY')
+        })
+      });
+    }
+  } catch(e) { /* silent */ }
+
+  // عرض شاشة الشكر
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('contactThanks').style.display = 'block';
+  document.getElementById('contactThanks').classList.add('active');
+
+  btn.disabled = false;
+  btn.innerHTML = '<span>تأكيد وإرسال</span><i class="fas fa-arrow-left"></i>';
+}
+
+// ============================================================
+// HEADER SCROLL
+// ============================================================
+window.addEventListener('scroll', () => {
+  document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ============================================================
+// CLOSE MODALS ON OVERLAY CLICK
+// ============================================================
+document.getElementById('contactModal').addEventListener('click', function(e) {
+  if (e.target === this) closeContactModal();
+});
+document.getElementById('propertyModal').addEventListener('click', function(e) {
+  if (e.target === this) closePropertyModal();
+});
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1500);
+  initStats();
+  filteredProperties = allProperties.filter(p => !p.sold);
+  renderProperties(filteredProperties);
+});
+</script>
+</body>
+</html>
